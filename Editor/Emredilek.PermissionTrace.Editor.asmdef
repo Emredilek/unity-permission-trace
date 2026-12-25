@@ -1,0 +1,8 @@
+{
+  "name": "Emredilek.PermissionTrace.Editor",
+  "rootNamespace": "Emredilek.PermissionTrace",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": false
+}

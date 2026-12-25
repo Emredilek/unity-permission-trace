@@ -1,0 +1,18 @@
+{
+  "name": "com.emredilek.permission-trace",
+  "version": "0.1.0",
+  "displayName": "Unity Permission Trace",
+  "unity": "6000.0",
+  "description": "Trace permissions in a Unity Android App Bundle to manifest sources and compare release snapshots offline.",
+  "author": {
+    "name": "Emredilek"
+  },
+  "license": "MIT",
+  "keywords": [
+    "android",
+    "unity",
+    "editor",
+    "permission",
+    "trace"
+  ]
+}
