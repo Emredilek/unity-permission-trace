@@ -4,7 +4,11 @@ Unity 6 · Android · Editor and command line · MIT · 0.1.0 preview
 
 Open an existing Android App Bundle and see the permissions that actually ship. Pair it with the matching Unity Gradle outputs to see which libraries asked for them, compare the next release and preview which other libraries declare a shared permission.
 
-**Example.** A manifest merger log mentions a boot permission. The final bundle omits it. The report lists it as absent, outside the shipped inventory. If two SDKs request the same advertising ID permission, expanding **Evidence** shows both.
+[![Permission Trace demo showing which SDKs declare the camera permission](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/permission-trace-preview.gif)](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/permission-trace-demo.mp4)
+
+[**Download the Unity package**](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/com.emredilek.permission-trace-0.1.0.tgz) · [Full demo · MP4 · 32 seconds](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/permission-trace-demo.mp4) · [Screenshots](#screenshots)
+
+**Why is CAMERA in the build?** In this sample, a camera kit and a QR reader both declare the permission. Previewing the build without the camera kit leaves the QR reader as a known source. The preview leaves your project unchanged.
 
 [Türkçe kullanım](Documentation~/TR.md) · [Release notes](CHANGELOG.md) · [License](LICENSE.md)
 
@@ -15,6 +19,18 @@ Open an existing Android App Bundle and see the permissions that actually ship. 
 3. Filter results by keyword or **Issues only**. Save a local JSON or Markdown report, or copy the Markdown.
 
 The tool is editor-only. It needs no account, network connection or other package. It reads existing files without launching a build or changing the active platform. Use trusted inputs and review exported reports before sharing them. They may contain application, module and file names.
+
+## Screenshots
+
+These captures show the Unity 6 Editor scanning a synthetic Android build. Select any image to inspect the original. The video uses the command-line tool for the release comparison.
+
+| 1. Scan the bundle | 2. Find both sources of CAMERA |
+| :--- | :--- |
+| [![Four permissions in the bundle, one shared and one absent from the final manifest](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/01-scan.png)](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/01-scan.png) | [![Evidence shows camera-kit and qr-reader declaring CAMERA](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/02-camera-sources.png)](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/02-camera-sources.png) |
+| **3. Preview without camera-kit** | **4. Check a skipped permission** |
+| [![Preview excluding camera-kit with qr-reader remaining](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/03-preview-without-sdk.png)](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/03-preview-without-sdk.png) | [![RECEIVE_BOOT_COMPLETED appears in the merger log and is absent from the final manifest](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/04-absent-permission.png)](https://github.com/Emredilek/unity-permission-trace/releases/download/v0.1.0/04-absent-permission.png) |
+
+**Try it on your own build.** If a source is missing, [open an issue](https://github.com/Emredilek/unity-permission-trace/issues/new) with the Unity version, the permission name and a minimal synthetic example. Keep private bundles and logs off GitHub.
 
 ## Reading the result
 
